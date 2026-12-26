@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -9,307 +9,260 @@
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap');
 
 :root {
-  --bg:#100b12;
-  --pink:#ff8bb5;
-  --gold:#e9c58b;
-  --white:#fff4f8;
-  --muted:#c5aeb9;
+ --bg:#100b12;
+ --pink:#ff8bb5;
+ --gold:#e9c58b;
+ --white:#fff4f8;
+ --muted:#c5aeb9;
 }
 
-* {margin:0;padding:0;box-sizing:border-box}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
 
-html {scroll-behavior:smooth}
-
-body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'Poppins',sans-serif;
-  overflow-x:hidden;
+body{
+ background:var(--bg);
+ color:var(--white);
+ font-family:'Poppins',sans-serif;
+ overflow-x:hidden;
 }
 
-button {font-family:inherit;cursor:pointer}
+button{font-family:inherit;cursor:pointer}
 
-#stars {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:0;
-  overflow:hidden;
+#stars{
+ position:fixed;inset:0;
+ pointer-events:none;z-index:0;
+ overflow:hidden;
 }
 
-.star {
-  position:absolute;
-  background:#fff;
-  border-radius:50%;
-  animation:twinkle 3s infinite alternate;
+.star{
+ position:absolute;background:#fff;
+ border-radius:50%;
+ animation:twinkle 3s infinite alternate;
 }
 
-@keyframes twinkle {
-  from {opacity:.2;transform:scale(.7)}
-  to {opacity:1;transform:scale(1.5)}
+@keyframes twinkle{
+ from{opacity:.2;transform:scale(.7)}
+ to{opacity:1;transform:scale(1.5)}
 }
 
-.screen {
-  position:relative;
-  z-index:1;
-  min-height:100svh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:25px;
+.screen{
+ position:relative;z-index:1;
+ min-height:100svh;
+ display:flex;align-items:center;
+ justify-content:center;flex-direction:column;
+ text-align:center;padding:25px;
 }
 
-.eyebrow {
-  color:var(--gold);
-  letter-spacing:5px;
-  font-size:11px;
-  text-transform:uppercase;
+.eyebrow{
+ color:var(--gold);
+ letter-spacing:5px;font-size:11px;
+ text-transform:uppercase;
 }
 
-h1,h2,h3 {
-  font-family:'Playfair Display',serif;
-  font-weight:500;
+h1,h2,h3{
+ font-family:'Playfair Display',serif;
+ font-weight:500;
 }
 
-.hero-title {
-  font-size:clamp(45px,9vw,85px);
-  line-height:1.2;
-  margin:25px 0;
-  background:linear-gradient(120deg,#fff,#ff9fca,#e9c58b);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
+.hero-title{
+ font-size:clamp(45px,9vw,85px);
+ line-height:1.2;margin:25px 0;
+ background:linear-gradient(120deg,#fff,#ff9fca,#e9c58b);
+ -webkit-background-clip:text;
+ background-clip:text;color:transparent;
 }
 
-.hero-sub {
-  color:var(--muted);
-  max-width:470px;
-  line-height:1.9;
-  font-size:14px;
+.hero-sub,.description{
+ color:var(--muted);
+ max-width:520px;line-height:1.9;
+ font-size:14px;
 }
 
-.gold-btn {
-  margin-top:35px;
-  padding:15px 32px;
-  border-radius:50px;
-  background:linear-gradient(110deg,#f8d69c,#d99d60);
-  color:#24151b;
-  font-weight:600;
-  border:0;
-  box-shadow:0 0 30px #e9c58b33;
-  transition:.3s;
+.gold-btn{
+ margin-top:25px;padding:15px 32px;
+ border-radius:50px;
+ background:linear-gradient(110deg,#f8d69c,#d99d60);
+ color:#24151b;font-weight:600;
+ border:0;box-shadow:0 0 30px #e9c58b33;
+ transition:.3s;
 }
 
-.gold-btn:hover {
-  transform:translateY(-4px);
-  box-shadow:0 0 40px #e9c58b77;
+.gold-btn:hover{
+ transform:translateY(-4px);
+ box-shadow:0 0 40px #e9c58b77;
 }
 
-.glow {
-  width:200px;
-  height:200px;
-  position:absolute;
-  background:#ff79ad;
-  opacity:.10;
-  filter:blur(85px);
-  border-radius:50%;
-  pointer-events:none;
+.gold-btn:disabled{
+ opacity:.4;cursor:not-allowed;transform:none;
 }
 
-#main {display:none;position:relative;z-index:1}
-
-.section {
-  min-height:80vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  flex-direction:column;
-  text-align:center;
-  padding:75px 20px;
+.glow{
+ width:200px;height:200px;
+ position:absolute;background:#ff79ad;
+ opacity:.10;filter:blur(85px);
+ border-radius:50%;pointer-events:none;
 }
 
-.section h2 {
-  font-size:clamp(35px,7vw,55px);
-  margin:15px 0;
-  color:var(--pink);
+#main{display:none;position:relative;z-index:1}
+
+.music{
+ position:fixed;z-index:10;
+ right:18px;top:18px;
+ border:1px solid #e9c58b77;
+ border-radius:50%;width:45px;height:45px;
+ background:#281a29;color:var(--gold);
+ font-size:18px;
 }
 
-.description {
-  color:var(--muted);
-  max-width:520px;
-  line-height:1.9;
-  font-size:14px;
+.stage{
+ display:none;min-height:95svh;
+ padding:65px 20px;
+ align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ animation:appear .7s ease;
 }
 
-/* Gift */
+.stage.active{display:flex}
 
-.gift {
-  margin:45px auto 10px;
-  font-size:115px;
-  cursor:pointer;
-  display:inline-block;
-  filter:drop-shadow(0 0 25px #ff8bb555);
-  transition:.5s;
-  animation:giftFloat 2s ease-in-out infinite;
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
 }
 
-@keyframes giftFloat {
-  50% {transform:translateY(-13px) rotate(3deg)}
+.stage h2{
+ font-size:clamp(35px,7vw,55px);
+ margin:15px 0;color:var(--pink);
 }
 
-.gift:hover {transform:scale(1.15)}
-
-#giftMessage {
-  display:none;
-  margin-top:30px;
-  color:var(--gold);
-  font-family:'Playfair Display',serif;
-  font-size:28px;
-  animation:appear 1s ease;
+.progress{
+ color:var(--gold);font-size:12px;
+ letter-spacing:2px;margin:15px;
 }
 
-@keyframes appear {
-  from {opacity:0;transform:translateY(20px)}
-  to {opacity:1;transform:translateY(0)}
+.panel{
+ width:min(620px,100%);
+ padding:28px 22px;margin:20px auto;
+ border:1px solid #e9c58b55;
+ background:linear-gradient(145deg,#291a29,#1c111c);
+ border-radius:18px;line-height:1.9;
+ box-shadow:0 10px 50px #0005;
 }
 
-/* Birthday */
-
-.birthday {
-  background:linear-gradient(180deg,transparent,#251522,transparent);
+input{
+ width:min(350px,90%);
+ padding:14px;border:1px solid #e9c58b88;
+ border-radius:12px;background:#211522;
+ color:white;font-size:15px;
+ outline:none;margin:15px 0;
 }
 
-.cake {
-  font-size:115px;
-  margin:25px 0;
-  animation:cakeFloat 2.5s infinite ease-in-out;
+#feedback{
+ min-height:25px;color:var(--gold);
+ font-size:13px;
 }
 
-@keyframes cakeFloat {
-  50% {transform:translateY(-10px)}
+.gift{
+ font-size:100px;margin:25px;
+ filter:drop-shadow(0 0 25px #ff8bb555);
+ animation:giftFloat 2s infinite ease-in-out;
 }
 
-.candle-text {
-  color:var(--gold);
-  margin:10px;
-  font-size:13px;
+@keyframes giftFloat{
+ 50%{transform:translateY(-12px) rotate(3deg)}
 }
 
-/* Gallery */
-
-.gallery {
-  width:min(900px,100%);
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:18px;
-  margin-top:35px;
+.gift-message{
+ font-family:'Playfair Display',serif;
+ font-size:24px;color:var(--gold);
+ line-height:1.8;
 }
 
-.memory {
-  background:#261925;
-  border:1px solid #e9c58b33;
-  padding:10px;
-  border-radius:15px;
-  transition:.4s;
+.gallery{
+ width:min(900px,100%);
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:18px;margin-top:30px;
 }
 
-.memory:hover {
-  transform:translateY(-7px);
-  border-color:var(--gold);
+.memory{
+ background:#261925;border:1px solid #e9c58b33;
+ padding:10px;border-radius:15px;
+ transition:.4s;
 }
 
-.memory img {
-  width:100%;
-  height:220px;
-  object-fit:cover;
-  border-radius:9px;
+.memory:hover{
+ transform:translateY(-7px);
+ border-color:var(--gold);
 }
 
-.memory p {
-  padding:12px 3px;
-  font-size:12px;
-  color:var(--gold);
+.memory img{
+ width:100%;height:220px;
+ object-fit:cover;border-radius:9px;
 }
 
-/* Letter */
-
-.letter {
-  width:min(650px,100%);
-  padding:35px 27px;
-  margin-top:30px;
-  border:1px solid #e9c58b55;
-  background:linear-gradient(145deg,#291a29,#1c111c);
-  border-radius:18px;
-  text-align:left;
-  box-shadow:0 10px 50px #0005;
-  line-height:2;
-  color:#ead9e2;
-  font-size:14px;
+.memory p{
+ padding:12px 3px;
+ font-size:12px;color:var(--gold);
 }
 
-.letter h3 {
-  color:var(--gold);
-  text-align:center;
-  font-size:30px;
-  margin-bottom:20px;
+.letter{
+ width:min(650px,100%);
+ padding:30px 25px;margin-top:25px;
+ border:1px solid #e9c58b55;
+ background:linear-gradient(145deg,#291a29,#1c111c);
+ border-radius:18px;text-align:left;
+ box-shadow:0 10px 50px #0005;
+ line-height:2;color:#ead9e2;
+ font-size:14px;white-space:pre-line;
 }
 
-.letter p {margin-bottom:13px}
-
-.final {
-  padding:80px 20px;
-  text-align:center;
-  background:linear-gradient(180deg,transparent,#281323);
+.letter h3{
+ color:var(--gold);text-align:center;
+ font-size:29px;margin-bottom:20px;
 }
 
-.final h2 {
-  font-size:clamp(38px,8vw,65px);
-  color:var(--pink);
+.letter p{margin-bottom:13px}
+
+.letter-card{
+ width:min(500px,100%);
+ padding:35px 20px;
+ border:1px solid #e9c58b55;
+ background:#241724;border-radius:18px;
+ margin:20px auto;
 }
 
-footer {
-  padding:25px;
-  text-align:center;
-  color:#947a89;
-  font-size:11px;
+.letter-card .envelope{
+ font-size:65px;margin-bottom:15px;
 }
 
-/* Music button */
-
-.music {
-  position:fixed;
-  z-index:10;
-  right:18px;
-  top:18px;
-  border:1px solid #e9c58b77;
-  border-radius:50%;
-  width:45px;
-  height:45px;
-  background:#281a29;
-  color:var(--gold);
-  font-size:18px;
+.final{
+ padding:80px 20px;text-align:center;
+ background:linear-gradient(180deg,transparent,#281323);
 }
 
-/* Confetti */
-
-.confetti {
-  position:fixed;
-  top:-20px;
-  z-index:100;
-  pointer-events:none;
-  animation:fall linear forwards;
+.final h2{
+ font-size:clamp(38px,8vw,65px);
+ color:var(--pink);
 }
 
-@keyframes fall {
-  to {transform:translateY(110vh) rotate(720deg);opacity:0}
+footer{
+ padding:25px;text-align:center;
+ color:#947a89;font-size:11px;
 }
 
-@media(max-width:550px) {
-  .gallery {grid-template-columns:1fr}
-  .memory img {height:250px}
-  .section {padding:60px 18px}
+.confetti{
+ position:fixed;top:-20px;z-index:100;
+ pointer-events:none;
+ animation:fall linear forwards;
+}
+
+@keyframes fall{
+ to{transform:translateY(110vh) rotate(720deg);opacity:0}
+}
+
+@media(max-width:550px){
+ .gallery{grid-template-columns:1fr}
+ .memory img{height:250px}
+ .stage{padding:55px 18px}
 }
 </style>
 </head>
@@ -321,302 +274,477 @@ footer {
 <!-- INTRO -->
 
 <section class="screen" id="intro">
-  <div class="glow"></div>
-
-  <p class="eyebrow">A special day • A special person</p>
-
-  <h1 class="hero-title">
-    Something<br>Beautiful Awaits...
-  </h1>
-
-  <p class="hero-sub">
-    This little universe was created with love,
-    just for someone who means so much.
-  </p>
-
-  <button class="gold-btn" onclick="enterWebsite()">
-    Begin Your Surprise ✨
-  </button>
+ <div class="glow"></div>
+ <p class="eyebrow">A special day • A special person</p>
+ <h1 class="hero-title">Something<br>Beautiful Awaits...</h1>
+ <p class="hero-sub">
+  This little universe was created with love,
+  just for someone who means so much.
+ </p>
+ <button class="gold-btn" onclick="enterWebsite()">
+  Begin Your Surprise ✨
+ </button>
 </section>
-
-<!-- MAIN WEBSITE -->
 
 <main id="main">
 
-  <button class="music" id="musicBtn"
-  onclick="toggleMusic()" aria-label="Toggle music">♫</button>
+<button class="music" id="musicBtn"
+ onclick="toggleMusic()">♫</button>
 
-  <!-- GIFT SECTION -->
+<!-- STAGE 1: SECRET MISSION -->
 
-  <section class="section">
-    <p class="eyebrow">A little gift for you</p>
+<section class="stage active" id="stage1">
+ <p class="eyebrow">Your special journey begins</p>
+ <h2>A Secret Mission 🧩</h2>
+ <p class="description">
+  There are little surprises waiting for you.
+  Complete these three puzzles to discover them!
+ </p>
+ <div class="panel">
+  <div class="progress" id="puzzleProgress">MISSION 1 OF 3</div>
+  <h3 id="question"></h3>
+  <p class="description" id="hint"></p>
+  <input id="answer" placeholder="Your answer...">
+  <br>
+  <button class="gold-btn" onclick="checkAnswer()">Submit Answer ✨</button>
+  <p id="feedback"></p>
+ </div>
+</section>
 
-    <h2>Something Special 🎁</h2>
+<!-- STAGE 2: SEVEN GIFTS -->
 
-    <p class="description">
-      Before anything else, there is a little surprise
-      waiting for you.
-    </p>
+<section class="stage" id="stage2">
+ <p class="eyebrow">A little something for you</p>
+ <h2>Seven Hidden Gifts 🎁</h2>
+ <p class="description">
+  Each gift holds a little message from the heart.
+  Open them one by one!
+ </p>
+ <div class="gift" id="giftIcon">🎁</div>
+ <p class="progress" id="giftProgress">GIFT 1 OF 7</p>
+ <div class="panel">
+  <h3 id="giftTitle">A Gift For You</h3>
+  <p class="gift-message" id="giftMessage">
+   A little surprise is waiting!
+  </p>
+ </div>
+ <button class="gold-btn" id="giftButton" onclick="openNextGift()">
+  Open Gift 1 🎁
+ </button>
+</section>
 
-    <div class="gift" onclick="openGift()">🎁</div>
+<!-- STAGE 3: MEMORIES -->
 
-    <p class="candle-text">Tap the gift to open it</p>
+<section class="stage" id="stage3">
+ <p class="eyebrow">Captured moments</p>
+ <h2>Our Memories 📸</h2>
+ <p class="description">
+  Some moments become memories.
+  Some memories become treasures.
+ </p>
 
-    <div id="giftMessage">
-      You are someone's favourite blessing! ❤️
-    </div>
-  </section>
+ <div class="gallery">
+  <div class="memory">
+   <img src="photo1.jpg" alt="Memory one">
+   <p>Our Beautiful Moment ❤️</p>
+  </div>
+  <div class="memory">
+   <img src="photo2.jpg" alt="Memory two">
+   <p>Little Happy Memories 💕</p>
+  </div>
+  <div class="memory">
+   <img src="photo3.jpg" alt="Memory three">
+   <p>Forever Special ✨</p>
+  </div>
+  <div class="memory">
+   <img src="photo4.jpg" alt="Memory four">
+   <p>Always Together 🌸</p>
+  </div>
+ </div>
 
-  <!-- BIRTHDAY SECTION -->
+ <button class="gold-btn" onclick="goTo(4)">
+  Continue To Your Letters 💌
+ </button>
+</section>
 
-  <section class="section birthday">
-    <p class="eyebrow">Today belongs to you</p>
+<!-- STAGE 4: OPEN WHEN LETTERS -->
 
-    <h2>Happy Birthday! ❤️</h2>
+<section class="stage" id="stage4">
+ <p class="eyebrow">Little letters from the heart</p>
+ <h2>Open When... 💌</h2>
+ <p class="description">
+  Five little letters, each waiting for a special moment.
+  Open them one by one.
+ </p>
 
-    <div class="cake">🎂</div>
+ <div class="letter-card">
+  <div class="envelope" id="letterIcon">💌</div>
+  <h3 id="letterTitle"></h3>
+  <p class="description" id="letterMessage"></p>
+ </div>
 
-    <p class="description">
-      A new year of beautiful memories,
-      endless happiness and wonderful moments.
-      May every dream of yours come true.
-    </p>
+ <p class="progress" id="letterProgress">LETTER 1 OF 5</p>
 
-    <button class="gold-btn" onclick="celebrate()">
-      Let's Celebrate 🎉
-    </button>
-  </section>
+ <button class="gold-btn" id="letterButton" onclick="openNextLetter()">
+  Open Letter 1 ❤️
+ </button>
+</section>
 
-  <!-- MEMORIES -->
+<!-- STAGE 5: FINAL BIRTHDAY LETTER -->
 
-  <section class="section">
-    <p class="eyebrow">Captured moments</p>
+<section class="stage" id="stage5">
+ <p class="eyebrow">Words from the heart</p>
+ <h2>A Letter For You ❤️</h2>
 
-    <h2>Our Memories 📸</h2>
+ <div class="letter">
+  <h3>Dear Sister ❤️</h3>
 
-    <p class="description">
-      Some moments become memories.
-      Some memories become treasures.
-    </p>
+  <p>Happy Birthday to one of the most special people in my life.</p>
 
-    <div class="gallery">
+  <p>
+   I really wish I could be there beside you today,
+   celebrating your special day and making more
+   beautiful memories together.
+  </p>
 
-      <div class="memory">
-        <img src="photo1.jpg" alt="Memory one">
-        <p>Our Beautiful Moment ❤️</p>
-      </div>
+  <p>
+   Even though distance keeps us apart,
+   you will always have a special place in my heart.
+  </p>
 
-      <div class="memory">
-        <img src="photo2.jpg" alt="Memory two">
-        <p>Little Happy Memories 💕</p>
-      </div>
+  <p>
+   Thank you for all the love, care, laughter
+   and unforgettable moments.
+  </p>
 
-      <div class="memory">
-        <img src="photo3.jpg" alt="Memory three">
-        <p>Forever Special ✨</p>
-      </div>
+  <p>
+   I hope this new chapter brings you endless
+   happiness, success, peace and everything
+   you have been wishing for.
+  </p>
 
-      <div class="memory">
-        <img src="photo4.jpg" alt="Memory four">
-        <p>Always Together 🌸</p>
-      </div>
+  <p>
+   Never stop smiling. You deserve all the
+   beautiful things in this world.
+  </p>
 
-    </div>
-  </section>
+  <p style="text-align:right;color:#e9c58b">
+   With endless love,<br>
+   Your Loving Sibling ❤️
+  </p>
+ </div>
 
-  <!-- LETTER -->
+ <button class="gold-btn" onclick="goTo(6)">
+  One Last Surprise ✨
+ </button>
+</section>
 
-  <section class="section">
-    <p class="eyebrow">Words from the heart</p>
+<!-- STAGE 6: BIRTHDAY CELEBRATION -->
 
-    <h2>A Letter For You 💌</h2>
+<section class="stage" id="stage6">
+ <p class="eyebrow">Today belongs to you</p>
+ <h2>Happy Birthday! ❤️</h2>
+ <div style="font-size:110px;margin:25px">🎂</div>
 
-    <div class="letter">
+ <p class="description">
+  A new year of beautiful memories,
+  endless happiness and wonderful moments.
+  May every dream of yours come true.
+ </p>
 
-      <h3>Dear lottu ❤️</h3>
+ <button class="gold-btn" onclick="celebrate()">
+  Let's Celebrate! 🎉
+ </button>
 
-      <p>
-        Happy Birthday to one of the most special people
-        in my life.
-      </p>
+ <div class="panel" style="text-align:center">
+  <h3 style="color:#e9c58b">Love You Forever! ❤️</h3>
+  <p>
+   Distance is just a number.
+   Our bond is forever.
+  </p>
+ </div>
 
-      <p>
-        I really wish I could be there beside you today,
-        celebrating your special day and making more
-        beautiful memories together.
-      </p>
-
-      <p>
-        Even though distance keeps us apart,
-        you will always have a special place in my heart.
-      </p>
-
-      <p>
-        Thank you for all the love, care, laughter
-        and unforgettable moments.
-      </p>
-
-      <p>
-        I hope this new chapter brings you endless
-        happiness, success, peace and everything
-        you have been wishing for.
-      </p>
-
-      <p>
-        Never stop smiling. You deserve all the
-        beautiful things in this world.
-      </p>
-
-      <p style="text-align:right;color:#e9c58b">
-        With endless love,<br>
-        Your Loving Sibling ❤️
-      </p>
-
-    </div>
-  </section>
-
-  <!-- FINAL -->
-
-  <section class="final">
-    <p class="eyebrow">One last thing...</p>
-
-    <h2>Love You Forever! ❤️</h2>
-
-    <p class="description" style="margin:20px auto">
-      Distance is just a number.
-      Our bond is forever.
-    </p>
-
-    <button class="gold-btn" onclick="celebrate()">
-      One More Celebration 🎊
-    </button>
-  </section>
+ <button class="gold-btn" onclick="celebrate()">
+  One More Celebration 🎊
+ </button>
+</section>
 
 </main>
 
-<footer>
-  Made with endless love ❤️
-</footer>
+<footer>Made with endless love ❤️</footer>
 
-<!-- Add your own music file named music.mp3 -->
 <audio id="bgMusic" loop>
-  <source src="music.mp3" type="audio/mpeg">
+ <source src="music.mp3" type="audio/mpeg">
 </audio>
 
 <script>
 
-// STAR BACKGROUND
+// =================================
+// PERSONAL DETAILS - EDIT HERE
+// =================================
 
-const starContainer = document.getElementById("stars");
+const sisterName = "Sister";
+const senderName = "Your Loving Sibling";
+
+// =================================
+// STAR BACKGROUND
+// =================================
+
+const starContainer=document.getElementById("stars");
 
 for(let i=0;i<100;i++){
-  const star = document.createElement("div");
-  star.className = "star";
-
-  const size = Math.random()*3+1;
-
-  star.style.width = size+"px";
-  star.style.height = size+"px";
-  star.style.left = Math.random()*100+"%";
-  star.style.top = Math.random()*100+"%";
-  star.style.animationDelay = Math.random()*3+"s";
-
-  starContainer.appendChild(star);
+ const star=document.createElement("div");
+ star.className="star";
+ const size=Math.random()*3+1;
+ star.style.width=size+"px";
+ star.style.height=size+"px";
+ star.style.left=Math.random()*100+"%";
+ star.style.top=Math.random()*100+"%";
+ star.style.animationDelay=Math.random()*3+"s";
+ starContainer.appendChild(star);
 }
 
-// INTRO TRANSITION
+// =================================
+// PUZZLES
+// =================================
+
+const puzzles=[
+ {
+  question:"What is always yours, but others use it more?",
+  hint:"Hint: People call you this.",
+  answers:["name","your name"]
+ },
+ {
+  question:"What has hands but cannot clap?",
+  hint:"Hint: It tells you the time.",
+  answers:["clock","a clock"]
+ },
+ {
+  question:"What gets wetter as it dries?",
+  hint:"Hint: You use it after a bath.",
+  answers:["towel","a towel"]
+ }
+];
+
+let puzzleIndex=0;
 
 function enterWebsite(){
-
-  document.getElementById("intro").style.display="none";
-
-  document.getElementById("main").style.display="block";
-
-  window.scrollTo(0,0);
-
+ document.getElementById("intro").style.display="none";
+ document.getElementById("main").style.display="block";
+ goTo(1);
 }
 
-// GIFT REVEAL
+function loadPuzzle(){
+ const p=puzzles[puzzleIndex];
 
-let giftOpened = false;
-
-function openGift(){
-
-  if(giftOpened) return;
-
-  giftOpened = true;
-
-  document.querySelector(".gift").innerHTML="💝";
-
-  document.getElementById("giftMessage").style.display="block";
-
-  celebrate();
-
+ document.getElementById("question").textContent=p.question;
+ document.getElementById("hint").textContent=p.hint;
+ document.getElementById("puzzleProgress").textContent=
+  "MISSION "+(puzzleIndex+1)+" OF 3";
+ document.getElementById("answer").value="";
+ document.getElementById("feedback").textContent="";
 }
 
+function checkAnswer(){
+ const input=document.getElementById("answer")
+  .value.trim().toLowerCase();
+
+ const correct=puzzles[puzzleIndex].answers;
+
+ if(correct.includes(input)){
+  puzzleIndex++;
+
+  if(puzzleIndex===puzzles.length){
+   goTo(2);
+  }else{
+   document.getElementById("feedback").textContent=
+    "Correct! Next mission unlocked ✨";
+   loadPuzzle();
+  }
+ }else{
+  document.getElementById("feedback").textContent=
+   "Try again! You can do it ❤️";
+ }
+}
+
+document.getElementById("answer").addEventListener("keydown",e=>{
+ if(e.key==="Enter")checkAnswer();
+});
+
+// =================================
+// SEVEN HIDDEN GIFTS
+// =================================
+
+const gifts=[
+ "You are one of my favourite blessings. ❤️",
+ "Thank you for all our beautiful memories!",
+ "Your smile makes every day brighter. 🌸",
+ "No matter the distance, you are always special.",
+ "You deserve all the happiness in the world.",
+ "I am always cheering for you. ✨",
+ "My biggest wish is to see you happy always. ❤️"
+];
+
+let giftIndex=0;
+
+function openNextGift(){
+ const button=document.getElementById("giftButton");
+
+ if(giftIndex===0){
+  document.getElementById("giftMessage").textContent=gifts[0];
+  document.getElementById("giftTitle").textContent="Gift 1 — A Blessing";
+  document.getElementById("giftIcon").textContent="💝";
+  giftIndex=1;
+  button.textContent="Open Gift 2 🎁";
+  document.getElementById("giftProgress").textContent="GIFT 1 OF 7 — OPENED";
+  return;
+ }
+
+ if(giftIndex<7){
+  document.getElementById("giftMessage").textContent=gifts[giftIndex];
+  document.getElementById("giftTitle").textContent=
+   "Gift "+(giftIndex+1)+" — Just For You";
+  document.getElementById("giftIcon").textContent=
+   ["🎀","🌸","💗","✨","💐","💝","🎁"][giftIndex];
+
+  giftIndex++;
+
+  if(giftIndex<7){
+   button.textContent="Open Gift "+(giftIndex+1)+" 🎁";
+   document.getElementById("giftProgress").textContent=
+    "GIFT "+giftIndex+" OF 7 — "+(giftIndex)+" OPENED";
+  }else{
+   button.textContent="Continue To Memories 📸";
+   document.getElementById("giftProgress").textContent="ALL 7 GIFTS OPENED ❤️";
+  }
+ }else{
+  goTo(3);
+ }
+}
+
+// =================================
+// OPEN WHEN LETTERS
+// =================================
+
+const letters=[
+ {
+  title:"When You're Sad 🥺",
+  icon:"🌷",
+  message:"I hope you remember how special you are. Whatever today feels like, you deserve kindness, happiness and brighter days. Never forget how much you are loved. ❤️"
+ },
+ {
+  title:"When You Miss Me ❤️",
+  icon:"💌",
+  message:"Even when we are far apart, our bond never changes. Think about all our beautiful memories. Distance cannot take away the love we share."
+ },
+ {
+  title:"When You Need Motivation ✨",
+  icon:"⭐",
+  message:"Believe in yourself! You are capable of achieving wonderful things. Keep learning, keep growing and never give up on your dreams. I will always cheer for you!"
+ },
+ {
+  title:"When You Feel Lonely 🌙",
+  icon:"🌙",
+  message:"Remember that you are never forgotten. You have someone who wishes the very best for you and is always proud of you. Sending you lots of love!"
+ },
+ {
+  title:"When You Want To Smile 😊",
+  icon:"🌸",
+  message:"Here's a reminder: you are amazing, you are loved, and you make life more beautiful just by being you. Now smile! Happy thoughts only today! 💗"
+ }
+];
+
+let letterIndex=0;
+
+function openNextLetter(){
+ const button=document.getElementById("letterButton");
+
+ if(letterIndex<letters.length){
+  const letter=letters[letterIndex];
+
+  document.getElementById("letterTitle").textContent=letter.title;
+  document.getElementById("letterIcon").textContent=letter.icon;
+  document.getElementById("letterMessage").textContent=letter.message;
+
+  letterIndex++;
+
+  if(letterIndex<letters.length){
+   button.textContent="Open Next Letter 💌";
+   document.getElementById("letterProgress").textContent=
+    "LETTER "+letterIndex+" OF 5 — OPENED";
+  }else{
+   button.textContent="Read Your Final Letter ❤️";
+   document.getElementById("letterProgress").textContent=
+    "ALL 5 LETTERS OPENED ❤️";
+  }
+ }else{
+  goTo(5);
+ }
+}
+
+// =================================
+// STAGE NAVIGATION
+// =================================
+
+function goTo(number){
+ document.querySelectorAll(".stage").forEach(stage=>{
+  stage.classList.remove("active");
+ });
+
+ const target=document.getElementById("stage"+number);
+ target.classList.add("active");
+
+ window.scrollTo({top:0,behavior:"smooth"});
+
+ if(number===1)loadPuzzle();
+ if(number===6)celebrate();
+}
+
+// =================================
 // CONFETTI
+// =================================
 
 function celebrate(){
+ const emojis=["💗","✨","💕","🎉","🌸","🎊","⭐"];
 
-  const emojis=["💗","✨","💕","🎉","🌸","🎊","⭐"];
+ for(let i=0;i<65;i++){
+  const piece=document.createElement("div");
+  piece.className="confetti";
+  piece.textContent=emojis[
+   Math.floor(Math.random()*emojis.length)
+  ];
+  piece.style.left=Math.random()*100+"vw";
+  piece.style.fontSize=(15+Math.random()*18)+"px";
+  piece.style.animationDuration=(2+Math.random()*3)+"s";
 
-  for(let i=0;i<65;i++){
-
-    const piece=document.createElement("div");
-
-    piece.className="confetti";
-
-    piece.innerHTML=emojis[
-      Math.floor(Math.random()*emojis.length)
-    ];
-
-    piece.style.left=Math.random()*100+"vw";
-
-    piece.style.fontSize=(15+Math.random()*18)+"px";
-
-    piece.style.animationDuration=(2+Math.random()*3)+"s";
-
-    document.body.appendChild(piece);
-
-    setTimeout(()=>piece.remove(),5500);
-
-  }
-
+  document.body.appendChild(piece);
+  setTimeout(()=>piece.remove(),5500);
+ }
 }
 
+// =================================
 // BACKGROUND MUSIC
+// =================================
 
 const music=document.getElementById("bgMusic");
 const musicBtn=document.getElementById("musicBtn");
-
 let musicPlaying=false;
 
 function toggleMusic(){
-
-  if(!musicPlaying){
-
-    music.play().then(()=>{
-
-      musicPlaying=true;
-      musicBtn.innerHTML="♫";
-
-    }).catch(()=>{
-
-      alert("Please add music.mp3 to your project folder.");
-
-    });
-
-  }else{
-
-    music.pause();
-    musicPlaying=false;
-    musicBtn.innerHTML="♪";
-
-  }
-
+ if(!musicPlaying){
+  music.play().then(()=>{
+   musicPlaying=true;
+   musicBtn.textContent="♫";
+  }).catch(()=>{
+   alert("Please add music.mp3 to your project folder.");
+  });
+ }else{
+  music.pause();
+  musicPlaying=false;
+  musicBtn.textContent="♪";
+ }
 }
 
 </script>
-
 </body>
 </html>
